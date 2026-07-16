@@ -1,12 +1,14 @@
 package com.code.task.service;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service
 public class RaceService {
 
-    private int count=0;
-
+    private static int count=0;
+    private static final Logger logger= LoggerFactory.getLogger(RaceService.class);
     private synchronized void increaseCount() {
         for (int i = 1; i <= 1000000; i++) {
             count++;
