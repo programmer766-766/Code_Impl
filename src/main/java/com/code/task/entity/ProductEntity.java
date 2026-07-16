@@ -1,14 +1,36 @@
 package com.code.task.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+
+import java.time.LocalDateTime;
 
 @Entity
 public class ProductEntity {
     @Id
+    @GeneratedValue
     private Integer productId;
     private String productName;
+    private Double productPrice;
     private Integer avlQuantity;
+    private LocalDateTime appliedOn;
+
+    public Double getProductPrice() {
+        return productPrice;
+    }
+
+    public void setProductPrice(Double productPrice) {
+        this.productPrice = productPrice;
+    }
+
+    public LocalDateTime getAppliedOn() {
+        return appliedOn;
+    }
+
+    public void setAppliedOn(LocalDateTime appliedOn) {
+        this.appliedOn = appliedOn;
+    }
 
     public Integer getProductId() {
         return productId;
