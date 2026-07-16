@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Index</title>
+</head>
+<body>
+<h1>Prevent Cross Site Scripting</h1>
+
+<div id="container"></div>
+
+<button onclick="render()">Render</button>
+
+<script>
+    function render() {
+        fetch("/blog/get/1")
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById("container");
+
+                container.textContent =
+                    `Username: ${data.username}
+                    Title: ${data.title}
+                    Description: ${data.description}`;
+
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+    }
+</script>
+</body>
+</html>
