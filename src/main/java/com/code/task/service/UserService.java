@@ -8,7 +8,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+
+import java.util.concurrent.CompletableFuture;
 
 @Service
 public class UserService {
@@ -38,5 +41,34 @@ public class UserService {
         UserEntity user = userRepository.findByUsername(username);
         UserResponseDto userResponse=new UserResponseDto(user.getUsername(),user.getEmail(),user.getPhone());
         return userResponse;
+    }
+
+   @Autowired
+   private EmailSend email;
+
+    public String register(String name,int age){
+        String reg="Register done";
+        System.out.println("Register:"+Thread.currentThread().getName());
+       email.sendAnEmail();
+        return reg;
+
+    }
+}
+
+@Service
+class EmailSend{
+    @Async(value = "email")
+    public CompletableFuture<String> sendAnEmail(){
+        try{
+            Thread.sleep(3000);
+            System.out.println("Email:"+Thread.currentThread().getName());
+            return CompletableFuture.completedFuture("Email sent..");
+
+            //return "Email sent";
+        }
+        catch (InterruptedException e){
+            return CompletableFuture.failedFuture(new RuntimeException(e.getMessage()));
+
+        }
     }
 }

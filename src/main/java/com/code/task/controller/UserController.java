@@ -30,4 +30,9 @@ public class UserController {
         }
 
     }
+
+    @GetMapping("/reg")
+    public String register(){
+        return userService.register("demo",21);
+    }
 }
